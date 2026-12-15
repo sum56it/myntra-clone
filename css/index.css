@@ -35,8 +35,10 @@ body {
         url("../images/christmas-background.webp");
     background-size: 100% auto, 100% auto;
     background-position: center top, center top;
-    background-attachment: scroll;
-    background-repeat: no-repeat;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: scroll, scroll;
+    background-origin: border-box;
+    background-clip: border-box;
     color: var(--text);
     isolation: isolate;
     position: relative;
