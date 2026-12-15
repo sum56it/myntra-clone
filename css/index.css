@@ -1,4 +1,4 @@
-
+```css
 * {
     margin: 0;
     padding: 0;
@@ -34,7 +34,7 @@ body {
     background-size: 100% auto, 100% auto;
     background-position: center top, center top;
     background-attachment: scroll;
-    background-repeat: repeat-y;
+    background-repeat: no-repeat;
     color: var(--text);
     isolation: isolate;
     position: relative;
@@ -733,8 +733,6 @@ body::after {
     }
 }
 
-/* LARGE TABLETS AND SMALL LAPTOPS */
-
 @media screen and (max-width: 1100px) {
     header {
         flex-wrap: wrap;
@@ -772,8 +770,6 @@ body::after {
     }
 }
 
-/* TABLETS */
-
 @media screen and (max-width: 900px) {
     .banner_container {
         width: 100%;
@@ -791,16 +787,7 @@ body::after {
     }
 }
 
-/* SMALL TABLETS */
-
 @media screen and (max-width: 768px) {
-    body {
-        background-size: 100% auto, 100% auto;
-        background-position: center top, center top;
-        background-repeat: repeat-y;
-        background-attachment: scroll;
-    }
-
     header {
         padding: 12px 3%;
     }
@@ -846,17 +833,7 @@ body::after {
     }
 }
 
-/* MOBILE PHONES */
-
 @media screen and (max-width: 600px) {
-    body {
-        background-color: #10233F;
-        background-size: 100% auto, 100% auto;
-        background-position: center top, center top;
-        background-repeat: repeat-y;
-        background-attachment: scroll;
-    }
-
     .christmas-bar {
         min-height: 34px;
         padding: 7px 8px;
@@ -1062,8 +1039,6 @@ body::after {
     }
 }
 
-/* SMALL MOBILE PHONES */
-
 @media screen and (max-width: 380px) {
     .christmas-bar {
         font-size: 9px;
@@ -1128,8 +1103,6 @@ body::after {
     }
 }
 
-/* LARGE SCREENS */
-
 @media screen and (min-width: 1400px) {
     .banner_container {
         height: 480px;
@@ -1146,8 +1119,6 @@ body::after {
     }
 }
 
-/* ACCESSIBILITY */
-
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -1160,3 +1131,4 @@ body::after {
         animation: none !important;
     }
 }
+```
