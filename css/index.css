@@ -18,7 +18,7 @@
 }
 
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
 }
 
 body {
@@ -414,11 +414,11 @@ main {
     width: 100%;
     overflow: hidden;
     border-radius: 12px;
-    transition: transform 0.35s ease;
+    transition: transform 0.25s ease;
 }
 
 .category_items a:hover {
-    transform: translateY(-7px);
+    transform: translateY(-5px);
 }
 
 .sale_item {
@@ -430,27 +430,35 @@ main {
     border-radius: 12px;
     border: 2px solid var(--gold);
     box-shadow: 0 5px 15px rgba(18, 61, 50, 0.10);
-    transition: all 0.4s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .category_items a:hover .sale_item {
-    transform: scale(1.05);
+    transform: scale(1.04);
     box-shadow: 0 12px 25px rgba(181, 31, 59, 0.22);
     border-color: var(--red);
 }
 
-.offer_items {
+.offer_items,
+.category_grid {
     display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
+    align-items: center;
     gap: 20px;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 15px 25px 25px;
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-behavior: auto;
+    scroll-snap-type: x proximity;
     scrollbar-width: thin;
     scrollbar-color: var(--red) var(--pink);
+    touch-action: pan-x pan-y;
+}
+
+.offer_items {
+    padding: 15px 25px 25px;
 }
 
 .offer_items a {
@@ -466,37 +474,8 @@ main {
     object-fit: cover;
 }
 
-.offer_items::-webkit-scrollbar {
-    height: 7px;
-}
-
-.offer_items::-webkit-scrollbar-track {
-    background: var(--pink);
-    border-radius: 10px;
-}
-
-.offer_items::-webkit-scrollbar-thumb {
-    background: var(--red);
-    border-radius: 10px;
-}
-
-.offer_items::-webkit-scrollbar-thumb:hover {
-    background: var(--dark-green);
-}
-
 .category_grid {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 20px;
-    overflow-x: auto;
-    overflow-y: hidden;
     padding: 20px 30px 25px;
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: var(--red) var(--pink);
 }
 
 .category_grid a {
@@ -512,24 +491,24 @@ main {
     object-fit: cover;
 }
 
-.category_grid a:hover .sale_item {
-    transform: scale(1.06);
-}
-
+.offer_items::-webkit-scrollbar,
 .category_grid::-webkit-scrollbar {
     height: 7px;
 }
 
+.offer_items::-webkit-scrollbar-track,
 .category_grid::-webkit-scrollbar-track {
     background: var(--pink);
     border-radius: 10px;
 }
 
+.offer_items::-webkit-scrollbar-thumb,
 .category_grid::-webkit-scrollbar-thumb {
     background: var(--red);
     border-radius: 10px;
 }
 
+.offer_items::-webkit-scrollbar-thumb:hover,
 .category_grid::-webkit-scrollbar-thumb:hover {
     background: var(--dark-green);
 }
@@ -693,7 +672,6 @@ body::after {
     pointer-events: none;
     z-index: 0;
     background-repeat: repeat;
-    will-change: background-position;
 }
 
 body::before {
@@ -777,8 +755,10 @@ body::after {
         height: 380px;
     }
 
-    .offer_items a {
+    .offer_items a,
+    .category_grid a {
         flex-basis: 190px;
+        width: 190px;
     }
 }
 
@@ -876,29 +856,19 @@ body::after {
         margin: 12px 0 0;
     }
 
-    .offer_items {
-        gap: 12px;
-        padding: 12px;
-    }
-
-    .offer_items a {
-        flex: 0 0 155px;
-    }
-
-    .offer_items .sale_item {
-        height: 200px;
-    }
-
+    .offer_items,
     .category_grid {
         gap: 12px;
-        padding: 15px;
+        padding: 15px 12px 20px;
     }
 
+    .offer_items a,
     .category_grid a {
         flex: 0 0 155px;
         width: 155px;
     }
 
+    .offer_items .sale_item,
     .category_grid .sale_item {
         height: 200px;
     }
@@ -944,6 +914,11 @@ body::after {
     }
 
     .category_grid a {
+        flex-basis: 135px;
+        width: 135px;
+    }
+
+    .offer_items a {
         flex-basis: 135px;
         width: 135px;
     }
