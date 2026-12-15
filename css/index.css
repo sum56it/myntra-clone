@@ -30,8 +30,8 @@ body {
         linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)),
         url("../images/christmas-background.webp");
     background-size: 100% auto, 100% auto;
-    background-position: center top, center -120px;
-    background-attachment: fixed;
+    background-position: center top, center top;
+    background-attachment: scroll;
     background-repeat: no-repeat;
     color: var(--text);
     isolation: isolate;
