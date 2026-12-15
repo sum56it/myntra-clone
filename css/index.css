@@ -23,15 +23,16 @@ html {
 
 body {
     width: 100%;
+    min-height: 100vh;
     overflow-x: hidden;
     background-color: #10233F;
     background-image:
         linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)),
         url("../images/christmas-background.webp");
-    background-size: 100% auto;
-    background-position:0%;
-    background-attachment: scroll;
-    background-repeat: repeat-y;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: var(--text);
     isolation: isolate;
 }
@@ -99,6 +100,7 @@ header {
 
 .Myntra_home {
     height: 45px;
+    display: block;
     transition: transform 0.3s ease;
 }
 
@@ -134,7 +136,6 @@ header {
     color: var(--red);
     outline: none;
 }
-
 
 .nav_bar a::after {
     content: "";
@@ -180,7 +181,7 @@ header {
 
 .search_icon {
     box-sizing: content-box;
-    color: var(--green);
+    color: var(--dark-green);
     height: 20px;
     padding: 10px;
 }
@@ -230,6 +231,8 @@ header {
 main {
     width: 100%;
     min-height: 200px;
+    position: relative;
+    z-index: 1;
 }
 
 .banner_container {
@@ -237,14 +240,17 @@ main {
     width: 70%;
     height: 430px;
     min-height: 300px;
-    max-height: none;
     overflow: hidden;
+    background-image: url("../images/cover.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .banner_image {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
     display: block;
     animation: bannerZoom 12s ease-in-out infinite alternate;
@@ -340,7 +346,7 @@ main {
     bottom: 12%;
     z-index: 2;
     background: var(--cream);
-    color: var(--green);
+    color: var(--dark-green);
     padding: 18px 25px;
     border: 2px solid var(--gold);
     border-radius: 8px;
@@ -475,7 +481,7 @@ main {
 }
 
 .offer_items::-webkit-scrollbar-thumb:hover {
-    background: var(--green);
+    background: var(--dark-green);
 }
 
 .category_grid {
@@ -525,7 +531,7 @@ main {
 }
 
 .category_grid::-webkit-scrollbar-thumb:hover {
-    background: var(--green);
+    background: var(--dark-green);
 }
 
 .festive_offer {
@@ -618,6 +624,8 @@ footer {
     border-top: 3px solid var(--gold);
     color: var(--dark-green);
     backdrop-filter: blur(8px);
+    position: relative;
+    z-index: 1;
 }
 
 .footer_container {
@@ -673,13 +681,6 @@ footer {
     background: rgba(255, 255, 255, 0.94);
     border-top: 1px solid rgba(216, 183, 106, 0.45);
     font-size: 13px;
-}
-
-.christmas-bar,
-main,
-footer {
-    position: relative;
-    z-index: 1;
 }
 
 body::before,
@@ -772,6 +773,7 @@ body::after {
 
 @media screen and (max-width: 900px) {
     .banner_container {
+        width: 100%;
         height: 380px;
     }
 
@@ -781,6 +783,12 @@ body::after {
 }
 
 @media screen and (max-width: 600px) {
+    body {
+        background-attachment: scroll;
+        background-size: cover;
+        background-position: center top;
+    }
+
     .christmas-bar {
         font-size: 10px;
         gap: 8px;
@@ -817,13 +825,9 @@ body::after {
     }
 
     .banner_container {
+        width: 100%;
         height: 300px;
         min-height: 300px;
-        max-height: none;
-    }
-
-    .banner_image {
-        object-fit: contain;
     }
 
     .banner_content {
