@@ -1,6 +1,4 @@
 
-/* RESPONSIVE DESIGN FOR ALL DEVICES */
-
 html {
     width: 100%;
     overflow-x: hidden;
@@ -9,15 +7,15 @@ html {
 body {
     width: 100%;
     min-width: 320px;
+    min-height: 100vh;
     overflow-x: hidden;
     background-color: #10233F;
     background-position: center top;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    background-size: 100% auto;
+    background-repeat: repeat-y;
+    background-attachment: scroll;
+    position: relative;
 }
-
-/* KEEP CHRISTMAS EFFECTS VISIBLE */
 
 body::before,
 body::after {
@@ -39,8 +37,6 @@ footer {
     z-index: 1;
 }
 
-/* HEADER */
-
 header {
     width: 100%;
     flex-wrap: nowrap;
@@ -54,8 +50,6 @@ header {
     flex-shrink: 1;
 }
 
-/* BANNER */
-
 .banner_container {
     width: 70%;
     max-width: 100%;
@@ -68,8 +62,6 @@ header {
     object-fit: cover;
 }
 
-/* CATEGORY IMAGES */
-
 .category_items {
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
 }
@@ -77,8 +69,6 @@ header {
 .category_items a {
     min-width: 0;
 }
-
-/* HORIZONTAL PRODUCT SCROLLING */
 
 .offer_items,
 .category_grid {
@@ -93,10 +83,7 @@ header {
     flex-shrink: 0;
 }
 
-/* TABLETS */
-
 @media screen and (max-width: 1000px) {
-
     header {
         flex-wrap: wrap;
         justify-content: space-between;
@@ -132,20 +119,9 @@ header {
     .category_items {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
 }
 
-/* SMALL TABLETS */
-
 @media screen and (max-width: 768px) {
-
-    body {
-        background-attachment: scroll;
-        background-position: center top;
-        background-size: auto 100vh;
-        background-repeat: repeat-y;
-    }
-
     header {
         padding: 12px 3%;
     }
@@ -179,21 +155,9 @@ header {
         flex: 0 0 190px;
         width: 190px;
     }
-
 }
 
-/* MOBILE PHONES */
-
 @media screen and (max-width: 600px) {
-
-    body {
-        background-color: #10233F;
-        background-size: auto 100vh;
-        background-position: center top;
-        background-repeat: repeat-y;
-        background-attachment: scroll;
-    }
-
     .christmas-bar {
         min-height: 34px;
         padding: 7px 8px;
@@ -367,13 +331,9 @@ header {
     .footer_column {
         min-width: 125px;
     }
-
 }
 
-/* EXTRA SMALL PHONES */
-
 @media screen and (max-width: 380px) {
-
     .Myntra_home {
         height: 32px;
     }
@@ -419,16 +379,11 @@ header {
     .category_grid .sale_item {
         height: 185px;
     }
-
 }
 
-/* REDUCE UNNECESSARY ANIMATION ON DEVICES REQUESTING IT */
-
 @media (prefers-reduced-motion: reduce) {
-
     body::before,
     body::after {
         animation: none;
     }
-
 }
