@@ -241,7 +241,6 @@ main {
     height: 430px;
     min-height: 300px;
     overflow: hidden;
-    background-image: url("../images/cover.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
