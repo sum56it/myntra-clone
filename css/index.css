@@ -27,10 +27,10 @@ body {
     overflow-x: hidden;
     background-color: #10233F;
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)),
+        linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)),
         url("../images/christmas-background.webp");
-    background-size: cover;
-    background-position: center 40px;
+    background-size: 100% auto, 100% auto;
+    background-position: center top, center -120px;
     background-attachment: fixed;
     background-repeat: no-repeat;
     color: var(--text);
@@ -669,7 +669,7 @@ body::after {
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 0;
+    z-index: 2;
     background-repeat: repeat;
 }
 
@@ -764,8 +764,9 @@ body::after {
 @media screen and (max-width: 600px) {
     body {
         background-attachment: scroll;
-        background-size: cover;
+        background-size: auto 100vh;
         background-position: center top;
+        background-repeat: no-repeat;
     }
 
     .christmas-bar {
