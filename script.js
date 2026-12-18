@@ -1,15 +1,15 @@
 
 const products = [
-    {id:1,name:"Classic Analog Watch",brand:"TIMEZONE",category:"Accessories",price:1299,mrp:2499,rating:4.4,image:"../images/categories/img1.webp"},
-    {id:2,name:"Premium Casual Sneakers",brand:"PUMA",category:"Footwear",price:1899,mrp:3499,rating:4.5,image:"../images/categories/img2.webp"},
-    {id:3,name:"Elegant Women's Handbag",brand:"ACCESSORIZE",category:"Accessories",price:1599,mrp:2799,rating:4.3,image:"../images/categories/img3.webp"},
-    {id:4,name:"Stylish Fashion Sunglasses",brand:"ROADSTER",category:"Accessories",price:799,mrp:1499,rating:4.2,image:"../images/categories/img4.webp"},
-    {id:5,name:"Luxury Fragrance Perfume",brand:"FOGG",category:"Beauty",price:999,mrp:1799,rating:4.5,image:"../images/categories/img5.webp"},
-    {id:6,name:"Wireless Bluetooth Headphones",brand:"BOAT",category:"Electronics",price:1499,mrp:2999,rating:4.4,image:"../images/categories/img6.webp"},
-    {id:7,name:"Elegant Fashion Jewellery Set",brand:"ZAVERI PEARLS",category:"Accessories",price:699,mrp:1299,rating:4.3,image:"../images/categories/img7.webp"},
-    {id:8,name:"Men's Casual Wear Collection",brand:"ROADSTER",category:"Men",price:1199,mrp:2299,rating:4.4,image:"../images/categories/img8.webp"},
-    {id:9,name:"Women's Ethnic Wear",brand:"BIBA",category:"Women",price:1799,mrp:3499,rating:4.6,image:"../images/categories/img9.webp"},
-    {id:10,name:"Premium Beauty Essentials Kit",brand:"MAYBELLINE",category:"Beauty",price:899,mrp:1599,rating:4.5,image:"../images/categories/img10.webp"}
+    {id:1,name:"Classic Analog Watch",brand:"TIMEZONE",category:"Accessories",price:1299,mrp:2499,rating:4.4,image:"images/categories/img1.webp"},
+    {id:2,name:"Premium Casual Sneakers",brand:"PUMA",category:"Footwear",price:1899,mrp:3499,rating:4.5,image:"images/categories/img2.webp"},
+    {id:3,name:"Elegant Women's Handbag",brand:"ACCESSORIZE",category:"Accessories",price:1599,mrp:2799,rating:4.3,image:"images/categories/img3.webp"},
+    {id:4,name:"Stylish Fashion Sunglasses",brand:"ROADSTER",category:"Accessories",price:799,mrp:1499,rating:4.2,image:"images/categories/img4.webp"},
+    {id:5,name:"Luxury Fragrance Perfume",brand:"FOGG",category:"Beauty",price:999,mrp:1799,rating:4.5,image:"images/categories/img5.webp"},
+    {id:6,name:"Wireless Bluetooth Headphones",brand:"BOAT",category:"Electronics",price:1499,mrp:2999,rating:4.4,image:"images/categories/img6.webp"},
+    {id:7,name:"Elegant Fashion Jewellery Set",brand:"ZAVERI PEARLS",category:"Accessories",price:699,mrp:1299,rating:4.3,image:"images/categories/img7.webp"},
+    {id:8,name:"Men's Casual Wear Collection",brand:"ROADSTER",category:"Men",price:1199,mrp:2299,rating:4.4,image:"images/categories/img8.webp"},
+    {id:9,name:"Women's Ethnic Wear",brand:"BIBA",category:"Women",price:1799,mrp:3499,rating:4.6,image:"images/categories/img9.webp"},
+    {id:10,name:"Premium Beauty Essentials Kit",brand:"MAYBELLINE",category:"Beauty",price:899,mrp:1599,rating:4.5,image:"images/categories/img10.webp"}
 ];
 
 const formatPrice = price => "₹" + price.toLocaleString("en-IN");
@@ -27,6 +27,19 @@ let bag = getSavedData("myntraBag", []);
 let wishlist = getSavedData("myntraWishlist", []);
 let selectedCategory = "All";
 let searchText = "";
+
+bag = bag.map(item => {
+    if (typeof item === "number") {
+        return {id:item,quantity:1};
+    }
+
+    return {
+        id:item.id,
+        quantity:item.quantity || 1
+    };
+});
+
+wishlist = wishlist.filter(id => products.some(product => product.id === id));
 
 const header = document.querySelector("header");
 const footer = document.querySelector("footer");
@@ -584,9 +597,9 @@ function displayBag() {
                     <p>${product.name}</p>
                     <strong>${formatPrice(product.price)}</strong>
                     <p>Quantity: ${item.quantity}</p>
-                    <button data-quantity="${item.id}" data-change="-1">−</button>
-                    <button data-quantity="${item.id}" data-change="1">+</button>
-                    <button data-remove="${item.id}">Remove</button>
+                    <button data-quantity="${product.id}" data-change="-1">−</button>
+                    <button data-quantity="${product.id}" data-change="1">+</button>
+                    <button data-remove="${product.id}">Remove</button>
                 </div>
             </div>
         `;
@@ -644,9 +657,12 @@ header.addEventListener("click", event => {
 
         const category = navLink.textContent.trim().replace("NEW","");
 
-        selectedCategory = [
-            "Men","Women","Kids","Home & Living","Beauty"
-        ].includes(category) ? category : "All";
+        selectedCategory = ["Men","Women","Beauty"].includes(category)
+            ? category
+            : "All";
+
+        searchText = "";
+        searchInput.value = "";
 
         displayProducts();
         productsSection.scrollIntoView({behavior:"smooth"});
@@ -770,6 +786,8 @@ document.querySelectorAll(".offer_items a,.category_grid a").forEach(link => {
     link.addEventListener("click",event => {
         event.preventDefault();
         selectedCategory = "All";
+        searchText = "";
+        searchInput.value = "";
         displayProducts();
         productsSection.scrollIntoView({behavior:"smooth"});
     });
