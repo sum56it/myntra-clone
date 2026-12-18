@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Myntra</title>
-    <link rel="preload" as="image" href="../images/cover.webp">
-    <link rel="preload" as="image" href="../images/christmas-background.webp">
-    <link rel="stylesheet" href="../css/index.css">
+    <title>Myntra Christmas Special</title>
+
+    <link rel="preload" as="image" href="images/cover.webp">
+    <link rel="preload" as="image" href="images/christmas-background.webp">
+    <link rel="stylesheet" href="css/index.css">
+
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -18,35 +20,35 @@
 
         <div class="logo_container">
             <a href="#">
-                <img class="Myntra_home" src="../images/logo.webp" alt="Myntra Home" fetchpriority="high">
+                <img class="Myntra_home" src="images/logo.webp" alt="Myntra Home" fetchpriority="high">
             </a>
         </div>
 
         <div class="nav_bar">
-            <a href="#">Men</a>
-            <a href="#">Women</a>
-            <a href="#">Beauty</a>
-            <a href="#">Studio<sup>NEW</sup></a>
+            <a href="#" data-category="Men">Men</a>
+            <a href="#" data-category="Women">Women</a>
+            <a href="#" data-category="Beauty">Beauty</a>
+            <a href="#" data-category="Studio">Studio<sup>NEW</sup></a>
         </div>
 
         <div class="search_bar">
             <span class="material-symbols-outlined search_icon">search</span>
-            <input class="search_input" placeholder="Search for products, brands and more" aria-label="Search for products, brands and more">
+            <input class="search_input" type="search" placeholder="Search for products, brands and more" aria-label="Search products">
         </div>
 
         <div class="action_bar">
 
-            <div class="action_container">
+            <div class="action_container" data-action="profile">
                 <span class="material-symbols-outlined action_icon">person</span>
                 <span class="action_name">Profile</span>
             </div>
 
-            <div class="action_container">
+            <div class="action_container" data-action="wishlist">
                 <span class="material-symbols-outlined action_icon">favorite</span>
                 <span class="action_name">Wishlist</span>
             </div>
 
-            <div class="action_container">
+            <div class="action_container" data-action="bag">
                 <span class="material-symbols-outlined action_icon">shopping_bag</span>
                 <span class="action_name">Bag</span>
             </div>
@@ -62,7 +64,7 @@
                 <span class="festive_tag">✦ THE FESTIVE COLLECTION ✦</span>
                 <h1>THE CHRISTMAS<br>STYLE EDIT</h1>
                 <p>Dress Up. Celebrate. Shine.</p>
-                <a href="#" class="shop_btn">EXPLORE COLLECTION →</a>
+                <a href="#shop-collection" class="shop_btn">EXPLORE COLLECTION →</a>
             </div>
         </div>
 
@@ -72,18 +74,18 @@
 
             <div class="category_items offer_items">
 
-                <a href="#"><img class="sale_item" src="../images/offer/img1.webp" alt="Fashion Offer 1" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img2.webp" alt="Fashion Offer 2" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img3.webp" alt="Fashion Offer 3" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img4.webp" alt="Fashion Offer 4" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img5.webp" alt="Fashion Offer 5" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img6.webp" alt="Fashion Offer 6" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img7.webp" alt="Fashion Offer 7" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img8.webp" alt="Fashion Offer 8" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img9.webp" alt="Fashion Offer 9" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img10.webp" alt="Fashion Offer 10" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img11.webp" alt="Fashion Offer 11" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/offer/img12.webp" alt="Fashion Offer 12" loading="lazy" decoding="async"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img1.webp" alt="Fashion Offer 1" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img2.webp" alt="Fashion Offer 2" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img3.webp" alt="Fashion Offer 3" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img4.webp" alt="Fashion Offer 4" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img5.webp" alt="Fashion Offer 5" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img6.webp" alt="Fashion Offer 6" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img7.webp" alt="Fashion Offer 7" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img8.webp" alt="Fashion Offer 8" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img9.webp" alt="Fashion Offer 9" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img10.webp" alt="Fashion Offer 10" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img11.webp" alt="Fashion Offer 11" loading="lazy"></a>
+                <a href="#"><img class="sale_item" src="images/offer/img12.webp" alt="Fashion Offer 12" loading="lazy"></a>
 
             </div>
 
@@ -95,16 +97,16 @@
 
             <div class="category_items category_grid">
 
-                <a href="#"><img class="sale_item" src="../images/categories/img1.webp" alt="Watches" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/categories/img2.webp" alt="Footwear" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/categories/img3.webp" alt="Handbags" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/categories/img4.webp" alt="Sunglasses" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/categories/img5.webp" alt="Perfumes" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/categories/img6.webp" alt="Headphones" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/categories/img7.webp" alt="Jewellery" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/categories/img8.webp" alt="Casual Wear" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/categories/img9.webp" alt="Ethnic Wear" loading="lazy" decoding="async"></a>
-                <a href="#"><img class="sale_item" src="../images/categories/img10.webp" alt="Beauty" loading="lazy" decoding="async"></a>
+                <a href="#shop-collection" data-category="Accessories"><img class="sale_item" src="images/categories/img1.webp" alt="Watches" loading="lazy"></a>
+                <a href="#shop-collection" data-category="Footwear"><img class="sale_item" src="images/categories/img2.webp" alt="Footwear" loading="lazy"></a>
+                <a href="#shop-collection" data-category="Accessories"><img class="sale_item" src="images/categories/img3.webp" alt="Handbags" loading="lazy"></a>
+                <a href="#shop-collection" data-category="Accessories"><img class="sale_item" src="images/categories/img4.webp" alt="Sunglasses" loading="lazy"></a>
+                <a href="#shop-collection" data-category="Beauty"><img class="sale_item" src="images/categories/img5.webp" alt="Perfumes" loading="lazy"></a>
+                <a href="#shop-collection" data-category="Electronics"><img class="sale_item" src="images/categories/img6.webp" alt="Headphones" loading="lazy"></a>
+                <a href="#shop-collection" data-category="Accessories"><img class="sale_item" src="images/categories/img7.webp" alt="Jewellery" loading="lazy"></a>
+                <a href="#shop-collection" data-category="Men"><img class="sale_item" src="images/categories/img8.webp" alt="Casual Wear" loading="lazy"></a>
+                <a href="#shop-collection" data-category="Women"><img class="sale_item" src="images/categories/img9.webp" alt="Ethnic Wear" loading="lazy"></a>
+                <a href="#shop-collection" data-category="Beauty"><img class="sale_item" src="images/categories/img10.webp" alt="Beauty" loading="lazy"></a>
 
             </div>
 
@@ -120,8 +122,6 @@
                 <h3>ONLINE SHOPPING</h3>
                 <a href="#">Men</a>
                 <a href="#">Women</a>
-                <a href="#">Kids</a>
-                <a href="#">Home & Living</a>
                 <a href="#">Beauty</a>
                 <a href="#">Gift Card</a>
                 <a href="#">Myntra Insider</a>
@@ -158,6 +158,8 @@
         </div>
 
     </footer>
-    <script src="js/script.js" defer></script>
+
+    <script src="script.js" defer></script>
+
 </body>
 </html>
